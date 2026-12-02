@@ -22,8 +22,7 @@ window.CSI_RESULTS = {
     return `<svg viewBox="0 0 ${box} ${box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${grid}${axes}<polygon points="${points}" fill="#f2652226" stroke="#ff874a" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>`;
   },
   personalized(score) {
-    const level=score.score>=4?'Sua tend�ncia apareceu com for�a neste exerc�cio.':score.score>=3?'Essa tend�ncia est� presente, junto com outros crit�rios.':'Ela n�o ficou entre suas tend�ncias mais marcantes nesta experi�ncia.';
+    const level=score.score>=4?'Sua tendência apareceu com força neste exercício.':score.score>=3?'Essa tendência está presente, junto com outros critérios.':'Ela não ficou entre suas tendências mais marcantes nesta experiência.';
     return `${level} ${score.about} ${score.advice}`;
   }
 };
-

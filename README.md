@@ -25,7 +25,7 @@ Abra `index.html` em um navegador moderno. O projeto não precisa de instalaçã
 
 ## Marca
 
-O espaço de marca está configurado para `assets/logo-salesplay.png`. Coloque a logo oficial nesse caminho para substituir o wordmark de contingência. As cores da interface usam azul-marinho e laranja da identidade SalesPlay.
+O cabeçalho usa o wordmark textual SalesPlay em azul-marinho e laranja, seguindo a referência visual fornecida. O arquivo original da logo não estava disponível como arquivo do projeto para incorporação.
 
 ## Método de pontuação
 

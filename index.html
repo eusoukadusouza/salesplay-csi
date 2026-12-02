@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Descubra suas tend�ncias de decis�o de compra e aprenda a reconhecer crit�rios diferentes durante um atendimento comercial.">
+  <meta property="og:title" content="SalesPlay CSI Experience">
+  <meta property="og:description" content="Descubra como voc� toma decis�es de compra e leve esse aprendizado para suas vendas.">
+  <meta property="og:type" content="website">
+  <title>SalesPlay CSI Experience</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/results.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conte�do</a>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="SalesPlay CSI Experience, in�cio">
+      <img class="brand-logo" src="assets/logo-salesplay.png" alt="SalesPlay" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="brand-fallback" hidden>Sales<span>Play</span></span>
+    </a>
+    <span class="topbar-label">EXPERI�NCIA DE APRENDIZADO</span>
+  </header>
+  <main id="main">
+    <section id="inicio" class="screen hero-screen" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> SALESPLAY EXPERIENCE</p>
+        <h1 id="hero-title">CSI <span>EXPERIENCE</span></h1>
+        <p class="hero-lead">Descubra como voc� toma <em>decis�es de compra.</em></p>
+        <p class="hero-description">Seus clientes podem avaliar o mesmo produto por motivos completamente diferentes. Descubra suas tend�ncias e desenvolva uma abordagem comercial mais inteligente.</p>
+        <div class="feature-row" aria-label="Sobre a experi�ncia">
+          <span>16 afirma��es</span><i></i><span>3 minutos</span><i></i><span>Resultado imediato</span>
+        </div>
+        <button class="button button-primary" id="start-button">INICIAR EXPERI�NCIA <span aria-hidden="true">?</span></button>
+        <p class="privacy-note">Sem cadastro. Suas respostas ficam apenas nesta sess�o.</p>
+      </div>
+      <aside class="hero-aside" aria-label="Ideia principal">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="quote-mark">"</div>
+        <p>O cliente n�o precisa comprar pelos mesmos motivos que voc�.</p>
+        <span>Entender isso muda a conversa.</span>
+        <div class="aside-index">01 <span>/ 08 CRIT�RIOS</span></div>
+      </aside>
+      <p class="disclaimer disclaimer-home">Este exerc�cio � uma adapta��o educacional de 16 afirma��es, inspirada no Consumer Styles Inventory (CSI). N�o corresponde ao instrumento original de 40 itens e n�o possui validade psicom�trica estabelecida. Seus resultados destinam-se exclusivamente � reflex�o e ao desenvolvimento educacional.</p>
+    </section>
+
+    <section id="questionnaire" class="screen questionnaire-screen" aria-labelledby="question-title" hidden>
+      <div class="question-layout">
+        <div class="question-main">
+          <div class="section-kicker"><span>EXPERI�NCIA CSI</span><span id="question-counter">01 / 16</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Progresso do question�rio" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <p class="question-overline">NA SUA EXPERI�NCIA DE COMPRA</p>
+          <h2 id="question-title" tabindex="-1">Carregando pergunta...</h2>
+          <p class="question-hint">Escolha a resposta que melhor representa voc�.</p>
+          <div class="scale" id="answer-options" role="group" aria-labelledby="question-title"></div>
+          <div class="question-actions">
+            <button class="button button-quiet" id="back-button" type="button"> Voltar</button>
+            <button class="button button-primary" id="next-button" type="button" disabled>CONTINUAR <span aria-hidden="true"></span></button>
+          </div>
+          <p class="keyboard-hint">Dica: use as teclas 1 a 5 para responder.</p>
+        </div>
+        <aside class="question-aside"><span class="aside-label">UMA ESCOLHA DE CADA VEZ</span><div class="aside-line"></div><p>N�o existe resposta certa. Observe seu jeito habitual de escolher.</p><span class="aside-number">S / P</span></aside>
+      </div>
+    </section>
+
+    <section id="results" class="screen results-screen" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> SUA LEITURA DE COMPRA</p>
+        <h2 id="results-title">Seus crit�rios aparecem<br><span>nas suas escolhas.</span></h2>
+        <p class="results-intro">Estas tend�ncias ajudam voc� a refletir sobre seus crit�rios de compra. Elas podem mudar conforme o produto, o contexto e a situa��o.</p>
+      </div>
+      <div class="results-grid">
+        <article class="panel radar-panel"><div class="panel-heading"><div><span class="panel-kicker">VIS�O GERAL</span><h3>Seu mapa de decis�o</h3></div><span class="panel-count">01 - 08</span></div><div id="radar-chart" class="radar-wrap" role="img" aria-label="Gr�fico radar das oito dimens�es"></div><div class="radar-legend"><span><i></i> Sua pontua��o</span><span>Escala de 1 a 5</span></div></article>
+        <article class="panel ranking-panel"><div class="panel-heading"><div><span class="panel-kicker">SUAS PONTUA��ES</span><h3>O que pesa mais</h3></div><span class="panel-count">1.0 - 5.0</span></div><div id="score-list" class="score-list"></div></article>
+      </div>
+      <article class="panel insight-panel"><div class="insight-heading"><span class="panel-kicker">LEITURA PERSONALIZADA</span><h3>Suas tend�ncias em foco</h3><p>As tr�s dimens�es mais pontuadas s�o um ponto de partida para observar como voc� costuma decidir.</p></div><div id="top-insights" class="top-insights"></div></article>
+      <article class="commercial-panel"><div class="commercial-copy"><p class="panel-kicker">O QUE ISSO ENSINA SOBRE SUAS VENDAS?</p><h3>Seu crit�rio pode virar seu argumento favorito.</h3><p>Quem valoriza pre�o pode falar de desconto mesmo quando o cliente prioriza qualidade, design ou marca. Antes de argumentar, descubra o que aquela pessoa est� tentando resolver e o que ser� decisivo para ela.</p></div><div class="commercial-prompt"><span>PERGUNTA PARA LEVAR AO BALC�O</span><blockquote>"Na hora de escolher esse produto, o que � mais importante para voc�?"</blockquote></div></article>
+      <article class="panel map-panel"><div class="panel-heading"><div><span class="panel-kicker">DO AUTOCONHECIMENTO � VENDA</span><h3>CSI dentro do Mapa da Venda</h3></div><span class="panel-count">SALESPLAY</span></div><div class="map-steps" id="map-steps"></div><div class="spin-csi"><div><b>SPIN Selling</b><span>Ajuda a descobrir o problema e a necessidade.</span></div><i aria-hidden="true">+</i><div><b>CSI</b><span>Ajuda a compreender os crit�rios usados para avaliar alternativas.</span></div></div></article>
+      <p class="disclaimer results-disclaimer">Este exerc�cio � uma adapta��o educacional de 16 afirma��es, inspirada no Consumer Styles Inventory (CSI). N�o corresponde ao instrumento original de 40 itens e n�o possui validade psicom�trica estabelecida. Seus resultados destinam-se exclusivamente � reflex�o e ao desenvolvimento educacional.</p>
+      <p class="citation">SPROLES, George B.; KENDALL, Elizabeth L. <em>A Methodology for Profiling Consumers' Decision-Making Styles.</em> Journal of Consumer Affairs, v. 20, n. 2, p. 267-279, 1986.</p>
+      <div class="result-actions"><button class="button button-primary" id="restart-button">REFAZER EXPERI�NCIA ?</button><button class="button button-secondary" id="share-button">COMPARTILHAR ?</button><button class="button button-secondary" id="print-button">SALVAR / IMPRIMIR PDF </button><button class="button button-quiet" id="clear-button">Limpar respostas</button></div>
+    </section>
+  </main>
+  <footer class="footer"><span>SALESPLAY <i>�</i> APRENDIZADO COMERCIAL</span><span>CSI EXPERIENCE <b></b> 2026</span></footer>
+</body>
+</html>
+

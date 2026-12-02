@@ -22,7 +22,7 @@ window.CSI_RESULTS = {
     return `<svg viewBox="0 0 ${box} ${box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${grid}${axes}<polygon points="${points}" fill="#f2652226" stroke="#ff874a" stroke-width="2.5" stroke-linejoin="round"/>${dots}</svg>`;
   },
   personalized(score) {
-    const level=score.score>=4?'Sua tendência apareceu com força neste exercício.':score.score>=3?'Essa tendência está presente, junto com outros critérios.':'Ela não ficou entre suas tendências mais marcantes nesta experiência.';
+    const level=score.score>=4?'Sua tend\u00eancia apareceu com for\u00e7a neste exerc\u00edcio.':score.score>=3?'Essa tend\u00eancia est\u00e1 presente, junto com outros crit\u00e9rios.':'Ela n\u00e3o ficou entre suas tend\u00eancias mais marcantes nesta experi\u00eancia.';
     return `${level} ${score.about} ${score.advice}`;
   }
 };

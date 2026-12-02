@@ -3,12 +3,12 @@
   const KEY='salesplay-csi-session-v1';
   const labels=['Discordo totalmente','Discordo parcialmente','Nem concordo nem discordo','Concordo parcialmente','Concordo totalmente'];
   const steps=[
-    ['Autoridade','Estabeleça confiança e adapte sua comunicação.'],
-    ['Diagnóstico','Investigue necessidades e critérios de decisão.'],
-    ['Transformação','Conecte características técnicas a benefícios relevantes.'],
+    ['Autoridade','Estabele\u00e7a confian\u00e7a e adapte sua comunica\u00e7\u00e3o.'],
+    ['Diagn\u00f3stico','Investigue necessidades e crit\u00e9rios de decis\u00e3o.'],
+    ['Transforma\u00e7\u00e3o','Conecte caracter\u00edsticas t\u00e9cnicas a benef\u00edcios relevantes.'],
     ['Encantamento','Demonstre o produto de maneira significativa.'],
-    ['Negócio','Compare alternativas segundo as prioridades do cliente.'],
-    ['Compromisso','Confirme se a solução atende ao que foi identificado.']
+    ['Neg\u00f3cio','Compare alternativas segundo as prioridades do cliente.'],
+    ['Compromisso','Confirme se a solu\u00e7\u00e3o atende ao que foi identificado.']
   ];
   const $=id=>document.getElementById(id);
   let state={index:0,answers:Array(16).fill(null)};
@@ -25,15 +25,15 @@
     $('answer-options').innerHTML=labels.map((label,i)=>`<label class="scale-option ${state.answers[state.index]===i+1?'selected':''}"><input type="radio" name="answer" value="${i+1}" ${state.answers[state.index]===i+1?'checked':''}><span class="scale-dot" aria-hidden="true"></span><span class="scale-number">${i+1}</span><span class="scale-label">${label}</span></label>`).join('');
     $('back-button').disabled=state.index===0;$('back-button').style.opacity=state.index===0?'.45':'1';
     $('next-button').disabled=!state.answers[state.index];
-    $('next-button').innerHTML=state.index===15?'VER RESULTADO <span aria-hidden="true">→</span>':'CONTINUAR <span aria-hidden="true">→</span>';
+    $('next-button').innerHTML=state.index===15?'VER RESULTADO <span aria-hidden="true">\u2192</span>':'CONTINUAR <span aria-hidden="true">\u2192</span>';
     $('answer-options').querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{state.answers[state.index]=Number(input.value);save();renderQuestion()}));
   }
   function renderResults(){
     const scores=window.CSI_RESULTS.score(state.answers);const sorted=window.CSI_RESULTS.rank(scores);const top=window.CSI_RESULTS.highlights(scores);
     $('radar-chart').innerHTML=window.CSI_RESULTS.renderRadar(scores);
-    $('radar-chart').setAttribute('aria-label',`Gráfico radar. ${scores.map(s=>`${s.name}: ${s.score.toFixed(1)} de 5`).join('; ')}.`);
+    $('radar-chart').setAttribute('aria-label',`Gr\u00e1fico radar. ${scores.map(s=>`${s.name}: ${s.score.toFixed(1)} de 5`).join('; ')}.`);
     $('score-list').innerHTML=sorted.map((s,i)=>`<div class="score-row ${i<3?'top':''}"><span class="score-name">${s.name}</span><span class="score-bar"><i style="width:${s.score/5*100}%"></i></span><span class="score-value">${s.score.toFixed(1)}</span></div>`).join('');
-    $('top-insights').innerHTML=top.map((s,i)=>`<article class="insight-card"><div class="insight-rank"><span>TENDÊNCIA ${String(i+1).padStart(2,'0')}</span><b>${s.score.toFixed(1)} / 5</b></div><h4>${s.style}</h4><p>${window.CSI_RESULTS.personalized(s)}</p></article>`).join('');
+    $('top-insights').innerHTML=top.map((s,i)=>`<article class="insight-card"><div class="insight-rank"><span>TEND\u00caNCIA ${String(i+1).padStart(2,'0')}</span><b>${s.score.toFixed(1)} / 5</b></div><h4>${s.style}</h4><p>${window.CSI_RESULTS.personalized(s)}</p></article>`).join('');
     $('map-steps').innerHTML=steps.map((s,i)=>`<div class="map-step"><em>0${i+1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
     show($('results'));
   }
@@ -44,7 +44,7 @@
   $('restart-button').addEventListener('click',()=>{state.index=0;save();show($('questionnaire'));renderQuestion()});
   $('clear-button').addEventListener('click',reset);
   $('print-button').addEventListener('click',()=>window.print());
-  $('share-button').addEventListener('click',()=>{const url=location.href;const text='Fiz a SalesPlay CSI Experience e descobri alguns critérios que influenciam minhas decisões de compra. Faça também:';const wa=`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;window.open(wa,'_blank','noopener,noreferrer')});
+  $('share-button').addEventListener('click',()=>{const url=location.href;const text='Fiz a SalesPlay CSI Experience e descobri alguns crit\u00e9rios que influenciam minhas decis\u00f5es de compra. Fa\u00e7a tamb\u00e9m:';const wa=`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`;window.open(wa,'_blank','noopener,noreferrer')});
   document.addEventListener('keydown',e=>{if($('questionnaire').hidden)return;if(['1','2','3','4','5'].includes(e.key)){const input=$(`answer-options`).querySelector(`input[value="${e.key}"]`);if(input){input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}))}}if(e.key==='ArrowLeft'&&state.index>0){state.index--;save();renderQuestion()}});
   load();
 })();
